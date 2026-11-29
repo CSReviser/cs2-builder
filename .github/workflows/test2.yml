@@ -200,6 +200,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y nsis
+          ls
+          cd installer
+          ls
 
       # x64インストーラー
       - name: Build x64 installer
