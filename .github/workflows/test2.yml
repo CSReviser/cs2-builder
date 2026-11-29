@@ -191,6 +191,7 @@ jobs:
 
       - name: Inspect downloaded files
         run: |
+          mkdir -p installer
           cp -r ./CaptureStream2/installer/installer.nsi \
              installer/
           echo "=== Workspace ==="
