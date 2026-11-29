@@ -188,6 +188,17 @@ jobs:
           name: CaptureStream2-x64
           path: dist-x64
 
+      - name: Inspect downloaded files
+        run: |
+          echo "=== Workspace ==="
+          pwd
+
+          echo "=== Downloaded files ==="
+          find . -maxdepth 5 -type f | sort
+
+          echo "=== dist-x64 ==="
+          ls -la dist-x64 || true
+
       # x86成果物を取得
       - name: Download x86 build
         uses: actions/download-artifact@v4
