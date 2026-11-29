@@ -180,6 +180,8 @@ jobs:
           cd CaptureStream2
           git checkout feature
           git submodule update --init --recursive
+          cp -r ./CaptureStream2/installer/installer.nsi \
+             ./installer/installer.nsi
 
       # x64成果物を取得
       - name: Download x64 build
