@@ -200,9 +200,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y nsis
-          ls
-          cd installer
-          ls
 
       # x64インストーラー
       - name: Build x64 installer
@@ -211,7 +208,7 @@ jobs:
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="dist-x64" \
             -DX64 \
-            installer/installer.nsi
+            CaptureStream2/installer/installer.nsi
 
       # x86インストーラー
       - name: Build x86 installer
@@ -219,7 +216,7 @@ jobs:
           makensis \
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="dist-x86" \
-            installer/installer.nsi
+            CaptureStream2/installer/installer.nsi
 
       # インストーラーをアップロード
       - name: Upload installers
