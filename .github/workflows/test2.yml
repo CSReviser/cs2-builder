@@ -234,12 +234,12 @@ jobs:
             installer/installer.nsi
 
       # x86インストーラー
-      - name: Build x86 installer
-        run: |
-          makensis \
-            -DVERSION="${APP_VERSION}" \
-            -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x86" \
-            installer/installer.nsi
+#      - name: Build x86 installer
+#        run: |
+#          makensis \
+#            -DVERSION="${APP_VERSION}" \
+#            -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x86" \
+#            installer/installer.nsi
 
       # インストーラーをアップロード
       - name: Upload installers
@@ -248,4 +248,4 @@ jobs:
           name: CaptureStream2-Installers
           path: |
             CaptureStream2-x64-Setup.exe
-            CaptureStream2-x86-Setup.exe
+#            CaptureStream2-x86-Setup.exe
