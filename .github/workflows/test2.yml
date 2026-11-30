@@ -243,7 +243,7 @@ jobs:
         run: |
           makensis \
             -DVERSION="${APP_VERSION}" \
-            -DINPUT_DIR="dist-x64" \
+            -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x64" \
             -DX64 \
             installer/installer.nsi
 
