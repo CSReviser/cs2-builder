@@ -227,14 +227,18 @@ jobs:
           echo "=== Check license ==="
           find "$GITHUB_WORKSPACE/dist-x64/License" -type f | head -20
 
+      - name: Prepare installer directory
+        run: mkdir -p dist-installers
+
       # x64インストーラー
       - name: Build x64 installer
         run: |
           makensis \
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x64" \
+            -DOUTPUT_DIR="${GITHUB_WORKSPACE}/dist-installers" \
             -DX64 \
-            ${GITHUB_WORKSPACE}/installer/installer.nsi
+            "${GITHUB_WORKSPACE}/installer/installer.nsi"
 
       # x86インストーラー
       - name: Build x86 installer
@@ -242,13 +246,25 @@ jobs:
           makensis \
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x86" \
-            ${GITHUB_WORKSPACE}/installer/installer.nsi
+            -DOUTPUT_DIR="${GITHUB_WORKSPACE}/dist-installers" \
+            "${GITHUB_WORKSPACE}/installer/installer.nsi"
+
+      - name: Inspect installers
+        run: |
+          echo "=== Current directory ==="
+          pwd
+
+          echo "=== Installer files ==="
+          find "${GITHUB_WORKSPACE}" -type f \
+            -name "CaptureStream2-*-Setup.exe" -print
+
+          echo "=== Root directory ==="
+          ls -lah "${GITHUB_WORKSPACE}"
 
       # インストーラーをアップロード
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
           name: CaptureStream2-Installers
-          path: |
-            CaptureStream2-x64-Setup.exe
-            CaptureStream2-x86-Setup.exe
+          path: dist-installers/*.exe
+          if-no-files-found: error
