@@ -266,5 +266,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CaptureStream2-Installers
-          path: dist-installers/*.exe
+          path: installers/*.exe
           if-no-files-found: error
