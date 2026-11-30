@@ -223,7 +223,7 @@ jobs:
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="dist-x64" \
             -DX64 \
-            CaptureStream2/installer/installer.nsi
+            installer/installer.nsi
 
       # x86インストーラー
       - name: Build x86 installer
@@ -231,7 +231,7 @@ jobs:
           makensis \
             -DVERSION="${APP_VERSION}" \
             -DINPUT_DIR="dist-x86" \
-            CaptureStream2/installer/installer.nsi
+            installer/installer.nsi
 
       # インストーラーをアップロード
       - name: Upload installers
