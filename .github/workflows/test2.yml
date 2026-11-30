@@ -266,5 +266,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CaptureStream2-Installers
-          path: ${GITHUB_WORKSPACE}/
+          path: ${GITHUB_WORKSPACE}/*
           if-no-files-found: error
