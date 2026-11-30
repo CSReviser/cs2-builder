@@ -189,20 +189,6 @@ jobs:
           name: CaptureStream2-x64
           path: dist-x64
 
-      - name: Inspect downloaded files
-        run: |
-          mkdir -p installer
-          cp -r ./CaptureStream2/installer/installer.nsi \
-             installer/
-          echo "=== Workspace ==="
-          pwd
-
-          echo "=== Downloaded files ==="
-          find . -maxdepth 5 -type f | sort
-
-          echo "=== dist-x64 ==="
-          ls -la dist-x64 || true
-
       # x86成果物を取得
       - name: Download x86 build
         uses: actions/download-artifact@v4
@@ -252,7 +238,7 @@ jobs:
         run: |
           makensis \
             -DVERSION="${APP_VERSION}" \
-            -DINPUT_DIR="dist-x86" \
+            -DINPUT_DIR="${GITHUB_WORKSPACE}/dist-x86" \
             installer/installer.nsi
 
       # インストーラーをアップロード
