@@ -168,7 +168,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      APP_VERSION: (2026/11/24)
+      APP_VERSION: (2026/12/01)
 #      APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || format('0.0.{0}', github.run_number) }}
 
     steps:
